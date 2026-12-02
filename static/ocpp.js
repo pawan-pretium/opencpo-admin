@@ -33,6 +33,8 @@ function classifyType(type) {
 }
 
 function getDirection(evt) {
+  if (evt.direction === 'in' || evt.direction === 'from') return 'from';
+  if (evt.direction === 'out' || evt.direction === 'to') return 'to';
   if (evt.direction) return evt.direction;
   const { dir } = classifyType(evt.type);
   return dir;
